@@ -1,0 +1,128 @@
+{% extends "nav_footer.html" %}
+
+{% block title %}
+Gestión de Médicos | PediCare
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto">
+
+    <div class="flex flex-col md:flex-row justify-between
+                items-start md:items-center gap-4 mb-8">
+
+        <div>
+            <h1 class="text-3xl font-bold text-blue-900">
+                Gestión de médicos
+            </h1>
+            <p class="text-gray-500 mt-2">
+                Administra los médicos pediatras registrados en PediCare.
+            </p>
+        </div>
+
+        <a href="{{ url_for('registro_medico') }}"
+           class="btn bg-blue-900 text-white border-none">
+            + Registrar médico
+        </a>
+
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+
+        <div class="card bg-white shadow-md border border-blue-100">
+            <div class="card-body">
+                <p class="text-gray-500">Total de médicos</p>
+                <h2 class="text-3xl font-bold text-blue-900">
+                    {{ listMedicos|length if listMedicos else 0 }}
+                </h2>
+                <p class="text-sm text-gray-400">Médicos registrados en el sistema.</p>
+            </div>
+        </div>
+
+        <div class="card bg-white shadow-md border border-green-100">
+            <div class="card-body">
+                <p class="text-gray-500">Médicos activos</p>
+                <h2 class="text-3xl font-bold text-green-700">
+                    {{ (listMedicos | selectattr('estado', 'equalto', 'Activo') | list | length) if listMedicos else 0 }}
+                </h2>
+                <p class="text-sm text-gray-400">Cuentas habilitadas.</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="card bg-white shadow-md">
+        <div class="card-body">
+
+            <div class="mb-5">
+                <h2 class="text-xl font-bold text-blue-900">Listado de médicos</h2>
+                <p class="text-sm text-gray-500">Información del personal médico.</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="table table-zebra">
+                    <thead>
+                        <tr class="bg-blue-900 text-white">
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Correo electrónico</th>
+                            <th>Especialidad</th>
+                            <th>Teléfono</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% if listMedicos %}
+                            {% for medico in listMedicos %}
+                                <tr>
+                                    <td>{{ medico.id_medico }}</td>
+                                    <td class="font-medium">
+                                        {{ medico.nombre }} {{ medico.apellido_paterno }} {{ medico.apellido_materno or '' }}
+                                    </td>
+                                    <td>{{ medico.correo }}</td>
+                                    <td>{{ medico.especialidad }}</td>
+                                    <td>{{ medico.telefono or 'Sin teléfono' }}</td>
+                                    <td>
+                                        {% if medico.estado == 'Activo' %}
+                                            <span class="badge badge-success">Activo</span>
+                                        {% else %}
+                                            <span class="badge badge-error">Inactivo</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <form action="{{ url_for('estado_medico', id_medico=medico.id_medico) }}" method="POST">
+                                            <button type="submit" class="btn btn-xs btn-outline">
+                                                {{ 'Desactivar' if medico.estado == 'Activo' else 'Activar' }}
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7" class="text-center py-10 text-gray-500">
+                                    <p class="font-semibold">No hay médicos registrados.</p>
+                                    <p class="text-sm mt-2">Registra un médico para comenzar.</p>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-6">
+        <span>
+            Recuerda mantener actualizada la información del personal médico y verificar que sus cuentas se encuentren activas.
+        </span>
+    </div>
+
+</div>
+
+{% endblock %}
