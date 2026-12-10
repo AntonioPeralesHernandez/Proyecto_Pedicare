@@ -1,0 +1,228 @@
+{% extends "nav_footer.html" %}
+
+{% block title %}
+Registrar Consulta | PediCare
+{% endblock %}
+
+{% block content %}
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="max-w-5xl mx-auto">
+
+    <!-- ENCABEZADO -->
+    <div class="mb-8">
+
+        <a href="{{ url_for('medico') }}"
+           class="link link-primary text-sm">
+            ← Regresar al panel
+        </a>
+
+        <h1 class="text-3xl font-bold text-blue-900 mt-4">
+            Registrar consulta médica
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+            Registra la información de la atención pediátrica.
+        </p>
+
+    </div>
+
+
+    <!-- TARJETA PRINCIPAL -->
+    <div class="card bg-white shadow-xl">
+
+        <div class="card-body p-6 md:p-10">
+
+            <!-- INFORMACION DE LA CITA -->
+            <div class="divider">
+                Información del paciente
+            </div>
+
+            <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-4">
+                <p class="text-sm text-gray-500">Cita #{{ cita.id_cita }}</p>
+                <p class="text-lg font-bold text-blue-900">
+                    Paciente: {{ cita.nombre }} {{ cita.apellido_paterno }}
+                </p>
+                <p class="text-sm text-gray-600 mt-1">
+                    Estado actual: <span class="badge badge-info">{{ cita.estado }}</span>
+                </p>
+            </div>
+
+
+            <!-- FORMULARIO -->
+            <form action="{{ url_for('consulta', id_cita=cita.id_cita) }}"
+                  method="POST">
+
+                <!-- SINTOMAS -->
+                <div class="divider mt-7">
+                    Evaluación médica
+                </div>
+
+                <div class="form-control">
+
+                    <label for="sintomas" class="label">
+
+                        <span class="label-text font-semibold">
+                            Síntomas *
+                        </span>
+
+                    </label>
+
+                    <textarea
+                        id="sintomas"
+                        name="sintomas"
+                        class="textarea textarea-bordered w-full"
+                        placeholder="Describe los síntomas que presenta el paciente..."
+                        minlength="3"
+                        maxlength="3000"
+                        rows="4"
+                        required>{{ consulta.sintomas if consulta else '' }}</textarea>
+
+                </div>
+
+
+                <!-- SIGNOS VITALES -->
+                <div class="form-control mt-4">
+
+                    <label for="signos_vitales" class="label">
+
+                        <span class="label-text font-semibold">
+                            Signos vitales y mediciones
+                        </span>
+
+                    </label>
+
+                    <textarea
+                        id="signos_vitales"
+                        name="signos_vitales"
+                        class="textarea textarea-bordered w-full"
+                        placeholder="Ejemplo: Peso: 15 kg, Estatura: 95 cm, Temperatura: 36.5 °C..."
+                        maxlength="2000"
+                        rows="4">{{ consulta.signos_vitales or '' if consulta else '' }}</textarea>
+
+                    <label class="label">
+
+                        <span class="label-text-alt text-gray-500">
+                            Registra las mediciones obtenidas durante la consulta.
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- DIAGNOSTICO -->
+                <div class="divider mt-7">
+                    Diagnóstico y tratamiento
+                </div>
+
+                <div class="form-control">
+
+                    <label for="diagnostico" class="label">
+
+                        <span class="label-text font-semibold">
+                            Diagnóstico *
+                        </span>
+
+                    </label>
+
+                    <textarea
+                        id="diagnostico"
+                        name="diagnostico"
+                        class="textarea textarea-bordered w-full"
+                        placeholder="Escribe el diagnóstico médico..."
+                        minlength="3"
+                        maxlength="3000"
+                        rows="4"
+                        required>{{ consulta.diagnostico if consulta else '' }}</textarea>
+
+                </div>
+
+
+                <!-- TRATAMIENTO -->
+                <div class="form-control mt-4">
+
+                    <label for="tratamiento" class="label">
+
+                        <span class="label-text font-semibold">
+                            Tratamiento *
+                        </span>
+
+                    </label>
+
+                    <textarea
+                        id="tratamiento"
+                        name="tratamiento"
+                        class="textarea textarea-bordered w-full"
+                        placeholder="Describe el tratamiento indicado..."
+                        minlength="3"
+                        maxlength="3000"
+                        rows="4"
+                        required>{{ consulta.tratamiento if consulta else '' }}</textarea>
+
+                </div>
+
+
+                <!-- RECOMENDACIONES -->
+                <div class="form-control mt-4">
+
+                    <label for="recomendaciones" class="label">
+
+                        <span class="label-text font-semibold">
+                            Recomendaciones
+                        </span>
+
+                    </label>
+
+                    <textarea
+                        id="recomendaciones"
+                        name="recomendaciones"
+                        class="textarea textarea-bordered w-full"
+                        placeholder="Escribe las recomendaciones para el padre o tutor..."
+                        maxlength="3000"
+                        rows="4">{{ consulta.recomendaciones or '' if consulta else '' }}</textarea>
+
+                </div>
+
+
+                <!-- AVISO -->
+                <div class="alert alert-info mt-7">
+
+                    <span class="text-sm">
+                        Verifica que la información médica sea correcta
+                        antes de guardar el expediente de la consulta.
+                    </span>
+
+                </div>
+
+
+                <!-- BOTONESss -->
+                <div class="flex flex-col sm:flex-row gap-3 mt-7">
+
+                    <a href="{{ url_for('medico') }}"
+                       class="btn btn-outline flex-1">
+
+                        Cancelar
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn bg-blue-900 hover:bg-blue-800
+                               text-white border-none flex-1">
+
+                        Guardar consulta
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
