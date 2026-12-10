@@ -1,0 +1,101 @@
+{% extends "nav_footer.html" %}
+
+{% block title %}
+Gestión de Pacientes | PediCare
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto">
+
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-blue-900">
+            Gestión de pacientes
+        </h1>
+        <p class="text-gray-500 mt-2">
+            Consulta y administra la información de los pacientes pediátricos.
+        </p>
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+
+        <div class="card bg-white shadow-md border border-blue-100">
+            <div class="card-body">
+                <p class="text-gray-500">Total de pacientes</p>
+                <h2 class="text-3xl font-bold text-blue-900">
+                    {{ listPacientes|length if listPacientes else 0 }}
+                </h2>
+                <p class="text-sm text-gray-400">Menores registrados en PediCare.</p>
+            </div>
+        </div>
+
+        <div class="card bg-white shadow-md border border-green-100">
+            <div class="card-body">
+                <p class="text-gray-500">Registros disponibles</p>
+                <h2 class="text-3xl font-bold text-green-700">
+                    {{ listPacientes|length if listPacientes else 0 }}
+                </h2>
+                <p class="text-sm text-gray-400">Expedientes registrados.</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="card bg-white shadow-md">
+        <div class="card-body">
+
+            <div class="mb-5">
+                <h2 class="text-xl font-bold text-blue-900">Pacientes registrados</h2>
+                <p class="text-sm text-gray-500">Información general de los menores.</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="table table-zebra">
+                    <thead>
+                        <tr class="bg-blue-900 text-white">
+                            <th>ID</th>
+                            <th>Nombre del paciente</th>
+                            <th>Fecha de nacimiento</th>
+                            <th>Sexo</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% if listPacientes %}
+                            {% for paciente in listPacientes %}
+                                <tr>
+                                    <td>{{ paciente.id_paciente }}</td>
+                                    <td class="font-medium">
+                                        {{ paciente.nombre }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}
+                                    </td>
+                                    <td>{{ paciente.fecha_nacimiento }}</td>
+                                    <td>{{ paciente.sexo }}</td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-10 text-gray-500">
+                                    <p class="font-semibold">No hay pacientes registrados.</p>
+                                    <p class="text-sm mt-2">Los menores registrados aparecerán aquí.</p>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="alert alert-info mt-6">
+        <span>
+            La información médica de los menores es confidencial. Solamente el personal autorizado podrá consultar los expedientes clínicos correspondientes.
+        </span>
+    </div>
+
+</div>
+
+{% endblock %}
