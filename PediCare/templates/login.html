@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PediCare | Iniciar sesión</title>
+
+    <!-- DaisyUI y Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="min-h-screen bg-blue-50">
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="min-h-screen flex items-center justify-center p-5">
+
+        <div class="card bg-white shadow-xl w-full max-w-5xl overflow-hidden">
+
+            <div class="grid md:grid-cols-2">
+
+                <!-- SECCION INFORMATIVA -->
+                <div class="bg-blue-900 text-white p-10 flex flex-col justify-center">
+
+                    <div class="mb-8">
+
+                        <div class="bg-white text-blue-900 rounded-2xl
+                                    w-16 h-16 flex items-center justify-center
+                                    text-3xl font-bold mb-5">
+                            P
+                        </div>
+
+                        <h1 class="text-4xl font-bold mb-3">
+                            PediCare
+                        </h1>
+
+                        <p class="text-blue-100 text-lg">
+                            Sistema de Gestión Pediátrica
+                        </p>
+
+                    </div>
+
+                    <h2 class="text-2xl font-semibold mb-4">
+                        Bienvenido
+                    </h2>
+
+                    <p class="text-blue-100 leading-relaxed">
+                        Administra la atención pediátrica desde un solo lugar.
+                        Consulta pacientes, organiza citas y facilita el
+                        seguimiento del crecimiento infantil.
+                    </p>
+
+                    <div class="divider divider-info"></div>
+
+                    <p class="text-sm text-blue-200">
+                        Atención y cuidado para los más pequeños.
+                    </p>
+
+                </div>
+
+
+                <!-- FORMULARIO DE INICIO DE SESION -->
+                <div class="p-8 md:p-12 flex flex-col justify-center">
+
+                    <div class="mb-7">
+
+                        <h2 class="text-3xl font-bold text-gray-800">
+                            Iniciar sesión
+                        </h2>
+
+                        <p class="text-gray-500 mt-2">
+                            Ingresa tus datos para acceder al sistema.
+                        </p>
+
+                    </div>
+
+
+                    <!-- MENSAJES DE FLASK -->
+                    {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+                        {% if mensajes %}
+
+                            {% for categoria, mensaje in mensajes %}
+
+                                <div class="alert
+                                    {% if categoria == 'error' %}
+                                        alert-error
+                                    {% else %}
+                                        alert-success
+                                    {% endif %}
+                                    mb-4">
+
+                                    <span>{{ mensaje }}</span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    {% endwith %}
+
+
+                    <!-- FORMULARIO -->
+                    <form action="{{ url_for('login') }}" method="POST">
+
+                        <!-- CORREO -->
+                        <div class="form-control mb-5">
+
+                            <label class="label" for="correo">
+                                <span class="label-text font-semibold">
+                                    Correo electrónico
+                                </span>
+                            </label>
+
+                            <input
+                                type="email"
+                                id="correo"
+                                name="correo"
+                                placeholder="ejemplo@correo.com"
+                                class="input input-bordered w-full"
+                                maxlength="100"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- CONTRASEÑA -->
+                        <div class="form-control mb-3">
+
+                            <label class="label" for="password">
+                                <span class="label-text font-semibold">
+                                    Contraseña
+                                </span>
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Ingresa tu contraseña"
+                                class="input input-bordered w-full"
+                                minlength="8"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- BOTON -->
+                        <button
+                            type="submit"
+                            class="btn bg-blue-900 hover:bg-blue-800
+                                   text-white border-none w-full mt-5">
+
+                            Iniciar sesión
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- REGISTROOO -->
+                    <div class="divider my-6">
+                        O
+                    </div>
+
+                    <p class="text-center text-gray-600 mb-3">
+                        ¿No tienes una cuenta?
+                    </p>
+
+                    <a
+                        href="{{ url_for('registro') }}"
+                        class="btn btn-outline border-blue-900
+                               text-blue-900 hover:bg-blue-900
+                               hover:text-white w-full">
+
+                        Crear cuenta
+
+                    </a>
+
+
+                    <!-- PIE -->
+                    <p class="text-center text-xs text-gray-400 mt-8">
+                        © 2026 PediCare. Todos los derechos reservados.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
