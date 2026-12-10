@@ -1,0 +1,159 @@
+{% extends "nav_footer.html" %}
+
+{% block title %}
+Mi Perfil | PediCare
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto">
+
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-blue-900">
+            Mi perfil
+        </h1>
+        <p class="text-gray-500 mt-2">
+            Consulta y actualiza tu información personal.
+        </p>
+    </div>
+
+
+    <div class="card bg-white shadow-xl">
+        <div class="card-body p-6 md:p-10">
+
+            <div class="flex flex-col sm:flex-row items-center gap-5 mb-6">
+                <div class="avatar placeholder">
+                    <div class="bg-blue-900 text-white rounded-full w-20">
+                        <span class="text-3xl">
+                            {{ session.get('nombre', 'U')[0]|upper }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="text-center sm:text-left">
+                    <h2 class="text-2xl font-bold text-blue-900">
+                        {{ usuario.nombre }}
+                        {{ usuario.apellido_paterno }}
+                        {{ usuario.apellido_materno or '' }}
+                    </h2>
+
+                    <span class="badge badge-info mt-2">
+                        {{ session.get('rol') }}
+                    </span>
+                </div>
+            </div>
+
+
+            <div class="divider">
+                Información personal
+            </div>
+
+
+            <form action="{{ url_for('perfil') }}" method="POST">
+
+                <div class="form-control">
+                    <label for="nombre" class="label">
+                        <span class="label-text font-semibold">Nombre(s) *</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        class="input input-bordered w-full"
+                        value="{{ usuario.nombre }}"
+                        minlength="2"
+                        maxlength="100"
+                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]+"
+                        required
+                    >
+                </div>
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="form-control">
+                        <label for="apellido_paterno" class="label">
+                            <span class="label-text font-semibold">Apellido paterno *</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="apellido_paterno"
+                            name="apellido_paterno"
+                            class="input input-bordered w-full"
+                            value="{{ usuario.apellido_paterno }}"
+                            minlength="2"
+                            maxlength="50"
+                            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]+"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-control">
+                        <label for="apellido_materno" class="label">
+                            <span class="label-text font-semibold">Apellido materno</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="apellido_materno"
+                            name="apellido_materno"
+                            class="input input-bordered w-full"
+                            value="{{ usuario.apellido_materno or '' }}"
+                            maxlength="50"
+                            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]*"
+                        >
+                    </div>
+                </div>
+
+
+                <div class="form-control mt-4">
+                    <label for="correo" class="label">
+                        <span class="label-text font-semibold">Correo electrónico</span>
+                    </label>
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        class="input input-bordered w-full bg-gray-100"
+                        value="{{ usuario.correo }}"
+                        readonly
+                    >
+                </div>
+
+
+                <div class="form-control mt-4">
+                    <label for="telefono" class="label">
+                        <span class="label-text font-semibold">Teléfono</span>
+                    </label>
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        class="input input-bordered w-full"
+                        value="{{ usuario.telefono or '' }}"
+                        minlength="10"
+                        maxlength="15"
+                        pattern="[0-9]{10,15}"
+                        placeholder="Ingresa tu teléfono"
+                    >
+                </div>
+
+
+                <div class="flex flex-col sm:flex-row gap-3 mt-8">
+                    <a href="{{ url_for('inicio') }}" class="btn btn-outline flex-1">
+                        Cancelar
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn bg-blue-900 hover:bg-blue-800 text-white border-none flex-1">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
