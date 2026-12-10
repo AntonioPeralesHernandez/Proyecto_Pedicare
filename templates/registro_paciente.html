@@ -1,0 +1,287 @@
+{% extends "nav_footer.html" %}
+
+{% block title %}
+Registrar menor | PediCare
+{% endblock %}
+
+{% block content %}
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="max-w-4xl mx-auto">
+
+    <div class="card bg-white shadow-xl">
+
+        <div class="card-body p-6 md:p-10">
+
+            <!-- ENCABEZADO -->
+            <div class="mb-6">
+
+                <a href="{{ url_for('paciente') }}"
+                   class="link link-primary text-sm">
+
+                    ← Regresar al panel
+
+                </a>
+
+                <h1 class="text-3xl font-bold text-blue-900 mt-4">
+                    Registrar menor
+                </h1>
+
+                <p class="text-gray-500 mt-2">
+                    Ingresa los datos del niño o niña que deseas registrar.
+                </p>
+
+            </div>
+
+
+            <!-- FORMULARIO -->
+            <form action="{{ url_for('registro_paciente') }}"
+                  method="POST">
+
+                <!-- DATOS PERSONALES -->
+                <div class="divider">
+                    Datos personales del menor
+                </div>
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <!-- NOMBRE -->
+                    <div class="form-control">
+
+                        <label for="nombre" class="label">
+                            <span class="label-text font-semibold">
+                                Nombre(s) *
+                            </span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            class="input input-bordered w-full"
+                            placeholder="Nombre del menor"
+                            minlength="2"
+                            maxlength="100"
+                            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]+"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- APELLIDO PATERNO -->
+                    <div class="form-control">
+
+                        <label for="apellido_paterno" class="label">
+                            <span class="label-text font-semibold">
+                                Apellido paterno *
+                            </span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="apellido_paterno"
+                            name="apellido_paterno"
+                            class="input input-bordered w-full"
+                            placeholder="Apellido paterno"
+                            minlength="2"
+                            maxlength="50"
+                            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]+"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- APELLIDO MATERNO -->
+                    <div class="form-control">
+
+                        <label for="apellido_materno" class="label">
+                            <span class="label-text font-semibold">
+                                Apellido materno
+                            </span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="apellido_materno"
+                            name="apellido_materno"
+                            class="input input-bordered w-full"
+                            placeholder="Apellido materno"
+                            maxlength="50"
+                            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]*"
+                        >
+
+                    </div>
+
+
+                    <!-- FECHA DE NACIMIENTO -->
+                    <div class="form-control">
+
+                        <label for="fecha_nacimiento" class="label">
+                            <span class="label-text font-semibold">
+                                Fecha de nacimiento *
+                            </span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="fecha_nacimiento"
+                            name="fecha_nacimiento"
+                            class="input input-bordered w-full"
+                            max="{{ fecha_actual or '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- SEXO -->
+                    <div class="form-control">
+
+                        <label for="sexo" class="label">
+                            <span class="label-text font-semibold">
+                                Sexo *
+                            </span>
+                        </label>
+
+                        <select
+                            id="sexo"
+                            name="sexo"
+                            class="select select-bordered w-full"
+                            required>
+
+                            <option value="" disabled selected>
+                                Selecciona una opción
+                            </option>
+
+                            <option value="Masculino">
+                                Masculino
+                            </option>
+
+                            <option value="Femenino">
+                                Femenino
+                            </option>
+
+                            <option value="Otro">
+                                Otro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PARENTESCO -->
+                    <div class="form-control">
+
+                        <label for="parentesco" class="label">
+                            <span class="label-text font-semibold">
+                                Parentesco *
+                            </span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="parentesco"
+                            name="parentesco"
+                            class="input input-bordered w-full"
+                            placeholder="Ej. Madre, Padre, Tutor"
+                            maxlength="30"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMACION MEDICA -->
+                <div class="divider mt-7">
+                    Información médica
+                </div>
+
+
+                <!-- ALERGIAS -->
+                <div class="form-control">
+
+                    <label for="alergias" class="label">
+                        <span class="label-text font-semibold">
+                            Alergias conocidas
+                        </span>
+                    </label>
+
+                    <textarea
+                        id="alergias"
+                        name="alergias"
+                        class="textarea textarea-bordered w-full"
+                        placeholder="Describe las alergias conocidas o escribe Ninguna"
+                        maxlength="1000"
+                        rows="3"></textarea>
+
+                </div>
+
+
+                <!-- ANTECEDENTES -->
+                <div class="form-control mt-4">
+
+                    <label for="antecedentes_medicos" class="label">
+                        <span class="label-text font-semibold">
+                            Antecedentes médicos
+                        </span>
+                    </label>
+
+                    <textarea
+                        id="antecedentes_medicos"
+                        name="antecedentes_medicos"
+                        class="textarea textarea-bordered w-full"
+                        placeholder="Describe enfermedades anteriores u otros antecedentes importantes"
+                        maxlength="2000"
+                        rows="4"></textarea>
+
+                </div>
+
+
+                <!-- AVISO -->
+                <div class="alert alert-info mt-6">
+
+                    <span class="text-sm">
+                        La información proporcionada será utilizada
+                        para llevar un registro de la atención
+                        pediátrica del menor.
+                    </span>
+
+                </div>
+
+
+                <!-- BOTONES -->
+                <div class="flex flex-col sm:flex-row gap-3 mt-7">
+
+                    <a href="{{ url_for('paciente') }}"
+                       class="btn btn-outline flex-1">
+
+                        Cancelar
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn bg-blue-900 hover:bg-blue-800
+                               text-white border-none flex-1">
+
+                        Registrar menor
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
