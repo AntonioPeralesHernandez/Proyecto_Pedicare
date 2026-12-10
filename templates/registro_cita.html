@@ -1,0 +1,247 @@
+{% extends "nav_footer.html" %}
+
+{% block title %}
+Solicitar cita | PediCare
+{% endblock %}
+
+{% block content %}
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="max-w-4xl mx-auto">
+
+    <div class="card bg-white shadow-xl">
+
+        <div class="card-body p-6 md:p-10">
+
+            <!-- ENCABEZADO -->
+            <div class="mb-6">
+
+                <a href="{{ url_for('paciente') }}"
+                   class="link link-primary text-sm">
+
+                    ← Regresar al panel
+
+                </a>
+
+                <h1 class="text-3xl font-bold text-blue-900 mt-4">
+                    Solicitar cita médica
+                </h1>
+
+                <p class="text-gray-500 mt-2">
+                    Completa los datos para solicitar una consulta pediátrica.
+                </p>
+
+            </div>
+
+
+            <!-- FORMULARIO -->
+            <form action="{{ url_for('registro_cita') }}"
+                  method="POST">
+
+                <!-- DATOS DE LA CONSULTA -->
+                <div class="divider">
+                    Datos de la consulta
+                </div>
+
+
+                <!-- PACIENTE -->
+                <div class="form-control">
+
+                    <label for="id_paciente" class="label">
+
+                        <span class="label-text font-semibold">
+                            Seleccionar paciente *
+                        </span>
+
+                    </label>
+
+                    <select
+                        id="id_paciente"
+                        name="id_paciente"
+                        class="select select-bordered w-full"
+                        required>
+
+                        <option value="" disabled selected>
+                            Selecciona un menor
+                        </option>
+
+                        {% for paciente in listPacientes %}
+
+                            <option value="{{ paciente.id_paciente }}">
+                                {{ paciente.nombre }} {{ paciente.apellido_paterno }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <label class="label">
+
+                        <span class="label-text-alt text-gray-500">
+                            Selecciona al menor que recibirá la consulta.
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- MEDICO -->
+                <div class="form-control mt-4">
+
+                    <label for="id_medico" class="label">
+
+                        <span class="label-text font-semibold">
+                            Médico pediatra *
+                        </span>
+
+                    </label>
+
+                    <select
+                        id="id_medico"
+                        name="id_medico"
+                        class="select select-bordered w-full"
+                        required>
+
+                        <option value="" disabled selected>
+                            Selecciona un médico
+                        </option>
+
+                        {% for medico in listMedicos %}
+
+                            <option value="{{ medico.id_medico }}">
+                                Dr. {{ medico.nombre }} {{ medico.apellido_paterno }} - {{ medico.especialidad }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- FECHA Y HORA -->
+                <div class="divider mt-7">
+                    Fecha y horario
+                </div>
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <!-- FECHA -->
+                    <div class="form-control">
+
+                        <label for="fecha" class="label">
+
+                            <span class="label-text font-semibold">
+                                Fecha de la cita *
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="date"
+                            id="fecha"
+                            name="fecha"
+                            class="input input-bordered w-full"
+                            min="{{ fecha_actual or '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- HORA -->
+                    <div class="form-control">
+
+                        <label for="hora" class="label">
+
+                            <span class="label-text font-semibold">
+                                Hora de la cita *
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="time"
+                            id="hora"
+                            name="hora"
+                            class="input input-bordered w-full"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- MOTIVO -->
+                <div class="divider mt-7">
+                    Motivo de consulta
+                </div>
+
+
+                <div class="form-control">
+
+                    <label for="motivo" class="label">
+
+                        <span class="label-text font-semibold">
+                            Describe el motivo de la consulta *
+                        </span>
+
+                    </label>
+
+                    <textarea
+                        id="motivo"
+                        name="motivo"
+                        class="textarea textarea-bordered w-full"
+                        placeholder="Describe brevemente el motivo de la consulta..."
+                        minlength="5"
+                        maxlength="255"
+                        rows="4"
+                        required></textarea>
+
+                </div>
+
+
+                <!-- AVISO -->
+                <div class="alert alert-info mt-6">
+
+                    <span class="text-sm">
+                        Tu solicitud quedará pendiente hasta que
+                        sea revisada y confirmada por el consultorio.
+                    </span>
+
+                </div>
+
+
+                <!-- BOTONES -->
+                <div class="flex flex-col sm:flex-row gap-3 mt-7">
+
+                    <a href="{{ url_for('paciente') }}"
+                       class="btn btn-outline flex-1">
+
+                        Cancelar
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn bg-blue-900 hover:bg-blue-800
+                               text-white border-none flex-1">
+
+                        Solicitar cita
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
