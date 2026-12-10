@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PediCare | Crear cuenta</title>
+
+    <!-- DaisyUI y Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="min-h-screen bg-blue-50">
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="min-h-screen flex items-center justify-center p-5">
+
+        <div class="card bg-white shadow-xl w-full max-w-3xl">
+
+            <div class="card-body p-6 md:p-10">
+
+                <!-- ENCABEZADO -->
+                <div class="text-center mb-5">
+
+                    <div class="bg-blue-900 text-white rounded-2xl
+                                w-14 h-14 flex items-center justify-center
+                                text-2xl font-bold mx-auto mb-4">
+                        P
+                    </div>
+
+                    <h1 class="text-3xl font-bold text-blue-900">
+                        Crear cuenta
+                    </h1>
+
+                    <p class="text-gray-500 mt-2">
+                        Regístrate en PediCare como padre, madre o tutor.
+                    </p>
+
+                </div>
+
+
+                <!-- MENSAJES -->
+                {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+                    {% if mensajes %}
+
+                        {% for categoria, mensaje in mensajes %}
+
+                            <div class="alert
+                                {% if categoria == 'error' %}
+                                    alert-error
+                                {% else %}
+                                    alert-success
+                                {% endif %}
+                                mb-4">
+
+                                <span>{{ mensaje }}</span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <!-- FORMULARIO -->
+                <form action="{{ url_for('registro') }}" method="POST">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <!-- NOMBRE -->
+                        <div class="form-control">
+
+                            <label for="nombre" class="label">
+                                <span class="label-text font-semibold">
+                                    Nombre(s) *
+                                </span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                class="input input-bordered w-full"
+                                placeholder="Ingresa tu nombre"
+                                minlength="2"
+                                maxlength="100"
+                                pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]+"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- APELLIDO PATERNO -->
+                        <div class="form-control">
+
+                            <label for="apellido_paterno" class="label">
+                                <span class="label-text font-semibold">
+                                    Apellido paterno *
+                                </span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="apellido_paterno"
+                                name="apellido_paterno"
+                                class="input input-bordered w-full"
+                                placeholder="Apellido paterno"
+                                minlength="2"
+                                maxlength="50"
+                                pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]+"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- APELLIDO MATERNO -->
+                        <div class="form-control">
+
+                            <label for="apellido_materno" class="label">
+                                <span class="label-text font-semibold">
+                                    Apellido materno
+                                </span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="apellido_materno"
+                                name="apellido_materno"
+                                class="input input-bordered w-full"
+                                placeholder="Apellido materno"
+                                maxlength="50"
+                                pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]*"
+                            >
+
+                        </div>
+
+
+                        <!-- TELEFONO -->
+                        <div class="form-control">
+
+                            <label for="telefono" class="label">
+                                <span class="label-text font-semibold">
+                                    Teléfono
+                                </span>
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="telefono"
+                                name="telefono"
+                                class="input input-bordered w-full"
+                                placeholder="10 dígitos"
+                                minlength="10"
+                                maxlength="15"
+                                pattern="[0-9]{10,15}"
+                            >
+
+                        </div>
+
+
+                        <!-- CORREO -->
+                        <div class="form-control md:col-span-2">
+
+                            <label for="correo" class="label">
+                                <span class="label-text font-semibold">
+                                    Correo electrónico *
+                                </span>
+                            </label>
+
+                            <input
+                                type="email"
+                                id="correo"
+                                name="correo"
+                                class="input input-bordered w-full"
+                                placeholder="ejemplo@correo.com"
+                                maxlength="100"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- CONTRASEÑA -->
+                        <div class="form-control">
+
+                            <label for="password" class="label">
+                                <span class="label-text font-semibold">
+                                    Contraseña *
+                                </span>
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="input input-bordered w-full"
+                                placeholder="Mínimo 8 caracteres"
+                                minlength="8"
+                                maxlength="128"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- CONFIRMAR CONTRASEÑA -->
+                        <div class="form-control">
+
+                            <label for="confirmar_password" class="label">
+                                <span class="label-text font-semibold">
+                                    Confirmar contraseña *
+                                </span>
+                            </label>
+
+                            <input
+                                type="password"
+                                id="confirmar_password"
+                                name="confirmar_password"
+                                class="input input-bordered w-full"
+                                placeholder="Repite tu contraseña"
+                                minlength="8"
+                                maxlength="128"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFORMACION -->
+                    <div class="alert alert-info mt-5 text-sm">
+
+                        <span>
+                            Tu cuenta permitirá registrar a los menores
+                            bajo tu responsabilidad y administrar sus
+                            citas pediátricas.
+                        </span>
+
+                    </div>
+
+
+                    <!-- BOTON REGISTRAR -->
+                    <button
+                        type="submit"
+                        class="btn bg-blue-900 hover:bg-blue-800
+                               text-white border-none w-full mt-6">
+
+                        Crear cuenta
+
+                    </button>
+
+
+                    <!-- REGRESAR AL LOGIN -->
+                    <div class="text-center mt-5">
+
+                        <p class="text-gray-600">
+                            ¿Ya tienes una cuenta?
+                        </p>
+
+                        <a
+                            href="{{ url_for('login') }}"
+                            class="link link-primary font-semibold">
+
+                            Iniciar sesión
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+
+                <!-- PIE -->
+                <p class="text-center text-xs text-gray-400 mt-6">
+                    © 2026 PediCare. Todos los derechos reservados.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
