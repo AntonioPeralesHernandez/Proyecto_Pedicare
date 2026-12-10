@@ -1,0 +1,391 @@
+{% extends "nav_footer.html" %}
+
+{% block title %}
+Panel Médico | PediCare
+{% endblock %}
+
+{% block content %}
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="max-w-7xl mx-auto">
+
+    <!-- ENCABEZADO -->
+    <div class="mb-8">
+
+        <h1 class="text-3xl font-bold text-blue-900">
+            Panel del médico
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+            Bienvenido, Dr. {{ nombre }}. Administra tus consultas pediátricas.
+        </p>
+
+    </div>
+
+
+    <!-- TARJETAS INFORMATIVAS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+
+        <!-- CITAS -->
+        <div class="card bg-white shadow-md border border-blue-100">
+
+            <div class="card-body">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500">
+                            Citas para hoy
+                        </p>
+
+                        <h2 class="text-3xl font-bold text-blue-900">
+                            {{ citas_hoy|default(0) }}
+                        </h2>
+                    </div>
+
+                    <div class="bg-blue-100 text-blue-900 p-4 rounded-xl text-2xl">
+                        +
+                    </div>
+
+                </div>
+
+                <p class="text-sm text-gray-400">
+                    Consultas programadas hoy
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PACIENTES -->
+        <div class="card bg-white shadow-md border border-green-100">
+
+            <div class="card-body">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500">
+                            Mis pacientes
+                        </p>
+
+                        <h2 class="text-3xl font-bold text-green-700">
+                            {{ total_pacientes|default(0) }}
+                        </h2>
+                    </div>
+
+                    <div class="bg-green-100 text-green-800 p-4 rounded-xl text-2xl">
+                        +
+                    </div>
+
+                </div>
+
+                <p class="text-sm text-gray-400">
+                    Pacientes atendidos
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROXIMAS CITAS -->
+        <div class="card bg-white shadow-md border border-purple-100">
+
+            <div class="card-body">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500">
+                            Próximas citas
+                        </p>
+
+                        <h2 class="text-3xl font-bold text-purple-700">
+                            {{ listCitas|length if listCitas else 0 }}
+                        </h2>
+                    </div>
+
+                    <div class="bg-purple-100 text-purple-800 p-4 rounded-xl text-2xl">
+                        +
+                    </div>
+
+                </div>
+
+                <p class="text-sm text-gray-400">
+                    Agenda pendiente
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACCESOS RAPIDOS -->
+    <div class="mb-8">
+
+        <h2 class="text-xl font-bold text-blue-900 mb-4">
+            Gestión pediátrica
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+
+            <!-- PACIENTES -->
+            <div class="card bg-white shadow-md">
+
+                <div class="card-body">
+
+                    <div class="bg-green-100 text-green-800
+                                w-12 h-12 rounded-xl flex
+                                items-center justify-center text-2xl">
+                        +
+                    </div>
+
+                    <h3 class="card-title text-green-700">
+                        Mis pacientes
+                    </h3>
+
+                    <p class="text-gray-500">
+                        Consulta la información de los menores
+                        y sus antecedentes médicos autorizados.
+                    </p>
+
+                    <div class="card-actions justify-end mt-3">
+
+                        <a href="{{ url_for('pacientes') }}"
+                           class="btn bg-green-700 text-white border-none">
+
+                            Consultar pacientes
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CITAS -->
+            <div class="card bg-white shadow-md">
+
+                <div class="card-body">
+
+                    <div class="bg-blue-100 text-blue-900
+                                w-12 h-12 rounded-xl flex
+                                items-center justify-center text-2xl">
+                        +
+                    </div>
+
+                    <h3 class="card-title text-blue-900">
+                        Mis citas
+                    </h3>
+
+                    <p class="text-gray-500">
+                        Consulta tus horarios y revisa
+                        las próximas consultas programadas.
+                    </p>
+
+                    <div class="card-actions justify-end mt-3">
+
+                        <a href="{{ url_for('citas') }}"
+                           class="btn bg-blue-900 text-white border-none">
+
+                            Consultar citas
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HISTORIAL CLINICO -->
+            <div class="card bg-white shadow-md">
+
+                <div class="card-body">
+
+                    <div class="bg-purple-100 text-purple-800
+                                w-12 h-12 rounded-xl flex
+                                items-center justify-center text-2xl">
+                        +
+                    </div>
+
+                    <h3 class="card-title text-purple-700">
+                        Historial clínico
+                    </h3>
+
+                    <p class="text-gray-500">
+                        Consulta los registros médicos
+                        y el seguimiento de tus pacientes.
+                    </p>
+
+                    <div class="card-actions justify-end mt-3">
+
+                        <a href="{{ url_for('pacientes') }}"
+                           class="btn bg-purple-700 text-white border-none">
+
+                            Consultar historial
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TABLA DE CITAS -->
+    <div class="card bg-white shadow-md">
+
+        <div class="card-body">
+
+            <div class="mb-4">
+
+                <h2 class="text-xl font-bold text-blue-900">
+                    Próximas citas
+                </h2>
+
+                <p class="text-sm text-gray-500">
+                    Consulta los pacientes que tienes programados.
+                </p>
+
+            </div>
+
+
+            <div class="overflow-x-auto">
+
+                <table class="table table-zebra">
+
+                    <thead>
+
+                        <tr class="bg-blue-900 text-white">
+
+                            <th>Paciente</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Motivo</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% if listCitas %}
+
+                            {% for cita in listCitas %}
+
+                                <tr>
+
+                                    <td>{{ cita.paciente }} {{ cita.apellido_paterno }}</td>
+                                    <td>{{ cita.fecha }}</td>
+                                    <td>{{ cita.hora }}</td>
+                                    <td>{{ cita.motivo }}</td>
+
+                                    <td>
+
+                                        {% if cita.estado == 'Confirmada' %}
+
+                                            <span class="badge badge-success">
+                                                Confirmada
+                                            </span>
+
+                                        {% elif cita.estado == 'Pendiente' %}
+
+                                            <span class="badge badge-warning">
+                                                Pendiente
+                                            </span>
+
+                                        {% elif cita.estado == 'Cancelada' %}
+
+                                            <span class="badge badge-error">
+                                                Cancelada
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge badge-info">
+                                                {{ cita.estado }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+                                        <a href="{{ url_for('consulta', id_cita=cita.id_cita) }}"
+                                           class="btn btn-xs bg-blue-900 text-white border-none">
+                                            Atender
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="6"
+                                    class="text-center py-8 text-gray-500">
+
+                                    No tienes citas programadas.
+
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- BOTON -->
+            <div class="flex justify-end mt-4">
+
+                <a href="{{ url_for('citas') }}"
+                   class="btn btn-outline border-blue-900 text-blue-900">
+
+                    Ver todas las citas
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMACION -->
+    <div class="alert alert-info mt-6 shadow-sm">
+
+        <span>
+            Recuerda mantener actualizados los expedientes clínicos
+            y los registros médicos de tus pacientes.
+        </span>
+
+    </div>
+
+</div>
+
+{% endblock %}
